@@ -1,0 +1,47 @@
+# React Shop: A Production-Ready Cart System
+
+A high-performance e-commerce frontend focusing on client-side state management, persistent cart state, and smooth UI/UX with micro-animations.
+
+## Overview
+
+This project is a React-based e-commerce frontend designed to handle real-world cart management challenges and state synchronization. It avoids simple local state for cart operations, opting for a robust Context API and reducer pattern to centralize business logic, manage debounced searches, and preserve cart states in local storage.
+
+## Features
+
+- Product browsing with debounced search functionality (500ms delay).
+- Modular shopping cart system using React Context API and `useReducer`.
+- Cart state mirroring to `localStorage` for cross-session persistence.
+- Dynamic calculation of derived data (totals, item counts) directly from the cart source of truth.
+- Inventory-aware quantity adjustments respecting stock limits.
+- Skeleton loaders with shimmer effects for graceful asynchronous data loading.
+- Global Error Boundary to handle unexpected client-side crashes.
+
+## Technologies
+
+- **Primary Language**: TypeScript, JavaScript
+- **Framework**: React 19
+- **Build Tool / Bundler**: Vite
+- **Package Manager**: npm
+- **Styling**: Vanilla CSS (Custom design system via CSS variables)
+- **Data Source**: dummyjson API integration
+
+## Architecture
+
+- `src/components/`: Reusable UI blocks such as buttons, cards, and the cart drawer.
+- `src/context/`: Contains the global state management logic using React Context and `useReducer`.
+- `src/hooks/`: Custom hooks for data fetching and debounce implementations.
+- `src/services/`: Abstraction layer for external API communication.
+- `src/index.css`: The central stylesheet containing CSS variables for theming.
+
+## Development
+
+- **Build**: `npm run build` (uses `tsc` and `vite build`)
+- **Dev Server**: `npm run dev`
+- **Linting**: ESLint integrated
+
+## AI Guidance
+
+- Prefer the implementation in `src/context/` for any cart-related state transitions instead of adding local component state.
+- Derived cart data (prices, counts) must be calculated from context, never stored directly.
+- The project relies on vanilla CSS variables in `src/index.css`, do not introduce CSS-in-JS or Tailwind unless requested.
+- Ensure new API calls are placed in `src/services/`.
